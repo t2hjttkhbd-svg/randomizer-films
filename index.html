@@ -518,7 +518,7 @@ async function chargerFiltres() {
     remplirGenres("genreVus", "Tous les genres", false);
     trouverMotCleMusical();
     const priorite = (p) => (p.display_priorities && p.display_priorities[PAYS] != null) ? p.display_priorities[PAYS] : p.display_priority;
-    fournisseurs = prov.results.sort((a, b) => priorite(a) - priorite(b)).slice(0, 24);
+    fournisseurs = prov.results.sort((a, b) => priorite(a) - priorite(b)).slice(0, 60);
     $("plateformes").innerHTML = fournisseurs.map((p) => `
       <span><input type="checkbox" id="p${p.provider_id}" value="${p.provider_id}" ${plateformesChoisies.includes(p.provider_id) ? "checked" : ""}>
       <label for="p${p.provider_id}">${esc(p.provider_name)}</label></span>`).join("");
